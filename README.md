@@ -14,30 +14,5 @@ Juego casual de navegador (móvil y ordenador) inspirado en **Los 4 Doctores de 
 - `favicon.svg`: Icono de pestaña.
 - `render.yaml`: Configuración lista para desplegar en **Render** como *Static Site*.
 
-## Subir a GitHub y desplegar en Render (gratis)
 
-### 1. Subir a GitHub
-1. Crea un nuevo repositorio vacío en [github.com/new](https://github.com/new) (por ejemplo, `equilibrio-del-sanedrin`).
-2. Sube todos los archivos de esta carpeta a la raíz del repositorio (puedes arrastrarlos directamente desde *Add file → Upload files* en GitHub o usar Git desde tu ordenador):
-   ```bash
-   git init
-   git add .
-   git commit -m "Primera versión: El Equilibrio del Sanedrín"
-   git branch -M main
-   git remote add origin https://github.com/TU-USUARIO/equilibrio-del-sanedrin.git
-   git push -u origin main
-   ```
-
-### 2. Vincular con Render (Static Site)
-**Opción rápida (manual):**
-1. Entra en [dashboard.render.com](https://dashboard.render.com/) e inicia sesión con tu cuenta de GitHub.
-2. Pulsa **New +** → **Static Site**.
-3. Selecciona tu repositorio `equilibrio-del-sanedrin`.
-4. Configura los campos así:
-   - **Build Command:** *(déjalo vacío)*
-   - **Publish Directory:** `.`
-5. Pulsa **Create Static Site**. En unos segundos tendrás tu enlace `https://equilibrio-del-sanedrin.onrender.com` listo para compartir por WhatsApp.
-
-**Opción Blueprint (automática con `render.yaml`):**
-1. En Render, pulsa **New +** → **Blueprint**.
 2. Selecciona tu repositorio y pulsa **Apply**. Render leerá `render.yaml` y lo desplegará automáticamente.
