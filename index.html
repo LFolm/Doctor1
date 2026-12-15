@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>El Equilibrio del Sanedrín — Los 4 Doctores de la Ley</title>
+  <meta name="description" content="Juego casual de navegador inspirado en Los 4 Doctores de la Ley de la Semana Santa de Puente Genil. Mantén el equilibrio entre el Rigor de la Ley y la Gracia del Cuartel." />
+  <meta name="theme-color" content="#140d1c" />
+  <meta property="og:title" content="El Equilibrio del Sanedrín — Edición Guasa del Cuartel" />
+  <meta property="og:description" content="¿Cuántas decisiones aguantas gobernando el cuartel de Los Doctores de la Ley en Puente Genil?" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-crest" aria-hidden="true">⚖️</span>
+        <div>
+          <h1 class="brand-title">El Equilibrio del Sanedrín</h1>
+          <p class="brand-sub">Los 4 Doctores de la Ley · Puente Genil</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnDoctors" class="icon-btn" type="button" title="Ver los 4 Doctores" aria-label="Ver los 4 Doctores">
+          <span>📜</span>
+        </button>
+        <button id="btnSound" class="icon-btn" type="button" title="Activar o silenciar sonido" aria-label="Sonido">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Pantalla de inicio -->
+    <main id="screenStart" class="screen screen-active">
+      <div class="hero-card">
+        <div class="badge-pill">EDICIÓN GUASA DEL CUARTEL</div>
+        <div class="doctors-row" id="startDoctorsPreview" aria-label="Los cuatro Doctores de la Ley"></div>
+        <h2 class="hero-heading">¿Serás capaz de gobernar el Sanedrín sin liarla en la Mananta?</h2>
+        <p class="hero-text">
+          Desliza cada dilema a la <strong>izquierda</strong> para aplicar el rigor de
+          <span class="tag-strict">Shammai y Zadok</span> o a la <strong>derecha</strong> para tirar de compasión y guasa con
+          <span class="tag-prog">Hillel y Gamaliel</span>.
+        </p>
+
+        <div class="rules-mini">
+          <div class="rule-item">
+            <span class="rule-icon">⚖️</span>
+            <span><strong>Rigor de la Ley</strong>: que no se pierda el respeto ni se convierta en cárcel.</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">🕊️</span>
+            <span><strong>Gracia y Compasión</strong>: que haya alegría en el cuartel sin perder la procesión.</span>
+          </div>
+        </div>
+
+        <button id="btnPlay" class="btn-primary" type="button">
+          Empezar la Semana Santa
+        </button>
+
+        <div class="record-line" id="startRecord"></div>
+      </div>
+    </main>
+
+    <!-- Pantalla de juego -->
+    <main id="screenGame" class="screen">
+      <!-- Barras de equilibrio -->
+      <section class="meters" aria-label="Indicadores de equilibrio">
+        <div class="meter" id="meterRigor">
+          <div class="meter-header">
+            <span class="meter-label">⚖️ Rigor de la Ley</span>
+            <span class="meter-indicator" id="dotRigor" aria-hidden="true"></span>
+            <span class="meter-value" id="valRigor">50</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill meter-fill-rigor" id="barRigor" style="width: 50%"></div>
+          </div>
+        </div>
+
+        <div class="meter" id="meterGracia">
+          <div class="meter-header">
+            <span class="meter-label">🕊️ Gracia y Compasión</span>
+            <span class="meter-indicator" id="dotGracia" aria-hidden="true"></span>
+            <span class="meter-value" id="valGracia">50</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill meter-fill-gracia" id="barGracia" style="width: 50%"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Estado de partida -->
+      <div class="stats-bar">
+        <span id="statTurn">Dilema 1</span>
+        <span id="statMode" class="mode-chip">Semana Santa</span>
+        <span id="statBest">Récord: 0</span>
+      </div>
+
+      <!-- Bocadillo de reacción cómica -->
+      <div id="reactionBanner" class="reaction-banner" aria-live="polite"></div>
+
+      <!-- Zona de carta deslizable -->
+      <section class="card-stage" id="cardStage" aria-label="Carta de dilema">
+        <div class="card-shadow-back" aria-hidden="true"></div>
+
+        <article class="dilemma-card" id="dilemmaCard">
+          <!-- Sellos al deslizar -->
+          <div class="stamp stamp-left" id="stampLeft">¡A RAJATABLA!</div>
+          <div class="stamp stamp-right" id="stampRight">¡CON GUASA!</div>
+
+          <div class="card-top-meta">
+            <span class="card-school" id="cardSchool">Escuela</span>
+            <span class="card-symbol" id="cardSymbol">Símbolo</span>
+          </div>
+
+          <div class="card-portrait-wrap" id="cardPortrait"></div>
+
+          <div class="card-body">
+            <h2 class="card-speaker" id="cardSpeaker">Doctor</h2>
+            <p class="card-dilemma" id="cardText">Cargando dilema...</p>
+          </div>
+
+          <div class="card-choice-preview" id="choicePreview">
+            Desliza ← / → o pulsa los botones de abajo
+          </div>
+        </article>
+      </section>
+
+      <!-- Controles inferiores (pulgar) -->
+      <section class="controls" aria-label="Opciones de decisión">
+        <button id="btnLeft" class="choice-btn choice-left" type="button">
+          <span class="choice-tag">← A RAJATABLA</span>
+          <span class="choice-label" id="labelLeft">Opción estricta</span>
+        </button>
+
+        <button id="btnRight" class="choice-btn choice-right" type="button">
+          <span class="choice-tag">CON GUASA →</span>
+          <span class="choice-label" id="labelRight">Opción comprensiva</span>
+        </button>
+      </section>
+    </main>
+
+    <!-- Pantalla final -->
+    <main id="screenEnd" class="screen">
+      <div class="end-card">
+        <div class="end-badge" id="endBadge">FINAL DE PARTIDA</div>
+        <div class="end-icon" id="endIcon">🎺</div>
+        <h2 class="end-title" id="endTitle">Título del final</h2>
+        <p class="end-desc" id="endDesc">Descripción del final.</p>
+
+        <div class="end-stats">
+          <div class="end-stat-box">
+            <span class="end-stat-num" id="endScore">0</span>
+            <span class="end-stat-lbl">Dilemas resueltos</span>
+          </div>
+          <div class="end-stat-box">
+            <span class="end-stat-num" id="endBest">0</span>
+            <span class="end-stat-lbl">Mejor marca</span>
+          </div>
+        </div>
+
+        <div class="end-bars-summary">
+          <span>⚖️ Rigor final: <strong id="endRigor">50</strong></span>
+          <span>🕊️ Gracia final: <strong id="endGracia">50</strong></span>
+        </div>
+
+        <div class="end-actions">
+          <button id="btnContinueEndless" class="btn-gold hidden" type="button">
+            Seguir en Modo Madrugá Infinita 🔥
+          </button>
+          <button id="btnRestart" class="btn-primary" type="button">
+            Jugar otra vez
+          </button>
+          <button id="btnShare" class="btn-secondary" type="button">
+            Compartir resultado (WhatsApp)
+          </button>
+        </div>
+        <p id="shareFeedback" class="share-feedback" aria-live="polite"></p>
+      </div>
+    </main>
+
+    <!-- Modal de consulta de los 4 Doctores -->
+    <div id="modalDoctors" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="modalTitle">Los 4 Doctores de la Ley</h2>
+          <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Cerrar">✕</button>
+        </div>
+        <p class="modal-intro">
+          Grupo bíblico centenario (1918) de la Corporación Bíblica <strong>Los Doctores de la Ley – «La Sentencia de Jesús»</strong> (Puente Genil).
+        </p>
+        <div class="doctors-grid" id="doctorsModalList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
