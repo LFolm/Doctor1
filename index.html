@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>El Equilibrio del Sanedrín — Los 4 Doctores de la Ley</title>
-  <meta name="description" content="Juego casual de navegador inspirado en Los 4 Doctores de la Ley de la Semana Santa de Puente Genil. Mantén el equilibrio entre el Rigor de la Ley y la Gracia del Cuartel." />
+  <title>El Equilibrio del Sanedrín 2.0 — Los 4 Doctores de la Ley</title>
+  <meta name="description" content="Recorre la Semana Santa de Puente Genil, supera las Pruebas de Fuego y consigue los 4 Sellos de la Torá gobernando el cuartel de Los Doctores de la Ley." />
   <meta name="theme-color" content="#140d1c" />
-  <meta property="og:title" content="El Equilibrio del Sanedrín — Edición Guasa del Cuartel" />
-  <meta property="og:description" content="¿Cuántas decisiones aguantas gobernando el cuartel de Los Doctores de la Ley en Puente Genil?" />
+  <meta property="og:title" content="El Equilibrio del Sanedrín 2.0 — Los 4 Sellos de la Torá" />
+  <meta property="og:description" content="¿Conseguirás los 4 Sellos de la Torá sin liarla en la Semana Santa de Puente Genil?" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="styles.css" />
@@ -24,7 +24,7 @@
         </div>
       </div>
       <div class="topbar-actions">
-        <button id="btnDoctors" class="icon-btn" type="button" title="Ver los 4 Doctores" aria-label="Ver los 4 Doctores">
+        <button id="btnDoctors" class="icon-btn" type="button" title="Ver los 4 Doctores y Sellos" aria-label="Ver los 4 Doctores">
           <span>📜</span>
         </button>
         <button id="btnSound" class="icon-btn" type="button" title="Activar o silenciar sonido" aria-label="Sonido">
@@ -33,70 +33,87 @@
       </div>
     </header>
 
-    <!-- Pantalla de inicio -->
+    <!-- PANTALLA DE INICIO -->
     <main id="screenStart" class="screen screen-active">
       <div class="hero-card">
-        <div class="badge-pill">EDICIÓN GUASA DEL CUARTEL</div>
+        <div class="badge-pill">EDICIÓN 2.0 · LOS 4 SELLOS DE LA TORÁ</div>
         <div class="doctors-row" id="startDoctorsPreview" aria-label="Los cuatro Doctores de la Ley"></div>
-        <h2 class="hero-heading">¿Serás capaz de gobernar el Sanedrín sin liarla en la Mananta?</h2>
+        <h2 class="hero-heading">Recorre la Semana Santa y gana la bendición de los 4 Doctores</h2>
         <p class="hero-text">
-          Desliza cada dilema a la <strong>izquierda</strong> para aplicar el rigor de
-          <span class="tag-strict">Shammai y Zadok</span> o a la <strong>derecha</strong> para tirar de compasión y guasa con
-          <span class="tag-prog">Hillel y Gamaliel</span>.
+          Ya no basta con aguantar en el medio: cada día tiene una <strong>Prueba de Fuego</strong> para conquistar su Sello de la Torá, y tus decisiones <strong>dejan huella</strong> en los días siguientes.
         </p>
 
         <div class="rules-mini">
           <div class="rule-item">
-            <span class="rule-icon">⚖️</span>
-            <span><strong>Rigor de la Ley</strong>: que no se pierda el respeto ni se convierta en cárcel.</span>
+            <span class="rule-icon">🗓️</span>
+            <span><strong>5 Días de Mananta:</strong> del Sábado de Romanos al Domingo de Resurrección.</span>
           </div>
           <div class="rule-item">
-            <span class="rule-icon">🕊️</span>
-            <span><strong>Gracia y Compasión</strong>: que haya alegría en el cuartel sin perder la procesión.</span>
+            <span class="rule-icon">🏅</span>
+            <span><strong>4 Sellos de la Torá:</strong> Menorah (Rigor), Mezuzah (Diana), Jai (Gracia) y Octograma (Equilibrio).</span>
+          </div>
+          <div class="rule-item">
+            <span class="rule-icon">⚡</span>
+            <span><strong>Tramas con memoria:</strong> lo que hagas el sábado te perseguirá toda la semana.</span>
           </div>
         </div>
 
         <button id="btnPlay" class="btn-primary" type="button">
-          Empezar la Semana Santa
+          Empezar el Sábado de Romanos
         </button>
 
         <div class="record-line" id="startRecord"></div>
       </div>
     </main>
 
-    <!-- Pantalla de juego -->
+    <!-- PANTALLA DE JUEGO -->
     <main id="screenGame" class="screen">
-      <!-- Barras de equilibrio -->
+      <!-- Barra de los 4 Sellos + Día actual -->
+      <section class="quest-strip" aria-label="Progreso de Semana Santa y Sellos">
+        <div class="quest-top">
+          <div class="day-pill">
+            <span id="dayName">Día 1 · Sábado de Romanos</span>
+          </div>
+          <div class="seals-bar" id="sealsBar" aria-label="Sellos de la Torá conseguidos">
+            <span class="seal-chip" id="seal-menorah" title="Sello de Shammai: La Menorah (Jueves Santo)">🕎</span>
+            <span class="seal-chip" id="seal-mezuzah" title="Sello de Zadok: La Mezuzah (Viernes Santo)">📜</span>
+            <span class="seal-chip" id="seal-jai" title="Sello de Hillel: El Jai (Sábado de Gloria)">חי</span>
+            <span class="seal-chip" id="seal-octograma" title="Sello de Gamaliel: El Octograma (Domingo)">✴</span>
+          </div>
+        </div>
+        <div class="mission-row" id="missionRow">
+          <span class="mission-icon" id="missionIcon">🎯</span>
+          <span class="mission-text" id="missionText">Objetivo del día</span>
+          <span class="mission-step" id="missionStep">1/4</span>
+        </div>
+      </section>
+
+      <!-- Barras de equilibrio con zona objetivo -->
       <section class="meters" aria-label="Indicadores de equilibrio">
         <div class="meter" id="meterRigor">
           <div class="meter-header">
-            <span class="meter-label">⚖️ Rigor de la Ley</span>
+            <span class="meter-label">⚖️ Rigor</span>
             <span class="meter-indicator" id="dotRigor" aria-hidden="true"></span>
             <span class="meter-value" id="valRigor">50</span>
           </div>
           <div class="meter-track">
+            <div class="meter-target hidden" id="targetRigor" aria-hidden="true"></div>
             <div class="meter-fill meter-fill-rigor" id="barRigor" style="width: 50%"></div>
           </div>
         </div>
 
         <div class="meter" id="meterGracia">
           <div class="meter-header">
-            <span class="meter-label">🕊️ Gracia y Compasión</span>
+            <span class="meter-label">🕊️ Gracia</span>
             <span class="meter-indicator" id="dotGracia" aria-hidden="true"></span>
             <span class="meter-value" id="valGracia">50</span>
           </div>
           <div class="meter-track">
+            <div class="meter-target hidden" id="targetGracia" aria-hidden="true"></div>
             <div class="meter-fill meter-fill-gracia" id="barGracia" style="width: 50%"></div>
           </div>
         </div>
       </section>
-
-      <!-- Estado de partida -->
-      <div class="stats-bar">
-        <span id="statTurn">Dilema 1</span>
-        <span id="statMode" class="mode-chip">Semana Santa</span>
-        <span id="statBest">Récord: 0</span>
-      </div>
 
       <!-- Bocadillo de reacción cómica -->
       <div id="reactionBanner" class="reaction-banner" aria-live="polite"></div>
@@ -112,6 +129,7 @@
 
           <div class="card-top-meta">
             <span class="card-school" id="cardSchool">Escuela</span>
+            <span class="card-tag-special hidden" id="cardSpecialTag">🔥 PRUEBA DE FUEGO</span>
             <span class="card-symbol" id="cardSymbol">Símbolo</span>
           </div>
 
@@ -142,54 +160,80 @@
       </section>
     </main>
 
-    <!-- Pantalla final -->
+    <!-- PANTALLA DE TRANSICIÓN ENTRE DÍAS -->
+    <main id="screenDayEnd" class="screen">
+      <div class="end-card day-summary-card">
+        <div class="end-badge" id="dayEndBadge">FIN DE JORNADA</div>
+        <div class="seal-award-box" id="dayEndSealBox">
+          <div class="seal-award-icon" id="dayEndIcon">🕎</div>
+          <h2 class="end-title" id="dayEndTitle">Resultado del día</h2>
+          <p class="end-desc" id="dayEndDesc">Resumen de la jornada.</p>
+        </div>
+
+        <div class="end-bars-summary">
+          <span>⚖️ Rigor: <strong id="dayEndRigor">50</strong></span>
+          <span>🕊️ Gracia: <strong id="dayEndGracia">50</strong></span>
+        </div>
+
+        <div class="next-day-preview" id="nextDayPreview">
+          <span class="next-day-kicker">PRÓXIMA JORNADA</span>
+          <strong id="nextDayName">Jueves Santo</strong>
+          <p id="nextDayGoal">Objetivo del siguiente día</p>
+        </div>
+
+        <button id="btnNextDay" class="btn-primary" type="button">
+          Continuar a la siguiente jornada →
+        </button>
+      </div>
+    </main>
+
+    <!-- PANTALLA FINAL -->
     <main id="screenEnd" class="screen">
       <div class="end-card">
-        <div class="end-badge" id="endBadge">FINAL DE PARTIDA</div>
-        <div class="end-icon" id="endIcon">🎺</div>
+        <div class="end-badge" id="endBadge">FINAL DE SEMANA SANTA</div>
+        <div class="end-icon" id="endIcon">👑</div>
         <h2 class="end-title" id="endTitle">Título del final</h2>
         <p class="end-desc" id="endDesc">Descripción del final.</p>
 
+        <div class="end-seals-grid" id="endSealsGrid" aria-label="Resumen de los 4 Sellos"></div>
+
         <div class="end-stats">
           <div class="end-stat-box">
-            <span class="end-stat-num" id="endScore">0</span>
-            <span class="end-stat-lbl">Dilemas resueltos</span>
+            <span class="end-stat-num" id="endSealsCount">0/4</span>
+            <span class="end-stat-lbl">Sellos de la Torá</span>
           </div>
           <div class="end-stat-box">
-            <span class="end-stat-num" id="endBest">0</span>
+            <span class="end-stat-num" id="endBestSeals">0/4</span>
             <span class="end-stat-lbl">Mejor marca</span>
           </div>
         </div>
 
         <div class="end-bars-summary">
-          <span>⚖️ Rigor final: <strong id="endRigor">50</strong></span>
-          <span>🕊️ Gracia final: <strong id="endGracia">50</strong></span>
+          <span>🗓️ Llegaste a: <strong id="endDayReached">Día 5</strong></span>
+          <span>⚖️ <strong id="endRigor">50</strong> · 🕊️ <strong id="endGracia">50</strong></span>
         </div>
 
         <div class="end-actions">
-          <button id="btnContinueEndless" class="btn-gold hidden" type="button">
-            Seguir en Modo Madrugá Infinita 🔥
-          </button>
           <button id="btnRestart" class="btn-primary" type="button">
-            Jugar otra vez
+            Nueva Semana Santa
           </button>
           <button id="btnShare" class="btn-secondary" type="button">
-            Compartir resultado (WhatsApp)
+            Compartir sellos (WhatsApp)
           </button>
         </div>
         <p id="shareFeedback" class="share-feedback" aria-live="polite"></p>
       </div>
     </main>
 
-    <!-- Modal de consulta de los 4 Doctores -->
+    <!-- MODAL DE LOS 4 DOCTORES Y SELLOS -->
     <div id="modalDoctors" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-panel">
         <div class="modal-header">
-          <h2 id="modalTitle">Los 4 Doctores de la Ley</h2>
+          <h2 id="modalTitle">Los 4 Doctores y sus Sellos</h2>
           <button id="btnCloseModal" class="icon-btn" type="button" aria-label="Cerrar">✕</button>
         </div>
         <p class="modal-intro">
-          Grupo bíblico centenario (1918) de la Corporación Bíblica <strong>Los Doctores de la Ley – «La Sentencia de Jesús»</strong> (Puente Genil).
+          Corporación Bíblica <strong>Los Doctores de la Ley – «La Sentencia de Jesús»</strong> (Puente Genil, 1918). Cada Doctor otorga su Sello si superas su jornada clave:
         </p>
         <div class="doctors-grid" id="doctorsModalList"></div>
       </div>
